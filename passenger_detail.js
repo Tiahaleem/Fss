@@ -180,7 +180,7 @@ if (passengerForm) {
             // back once payment is verified on payment-callback.html.
             // TEMP: no travel-date picker exists yet anywhere in the
             // flow, so this defaults to today.
-            const result = await apiFetch("/api/payments/flutterwave/initialize-passenger", {
+            const result = await apiFetch(`/api/payments/${getPayMethod()}/initialize-passenger`, {
                 method: "POST",
                 asCustomer: true,
                 body: JSON.stringify({
@@ -196,7 +196,7 @@ if (passengerForm) {
                 })
             });
 
-            // Send the customer to Flutterwave's real checkout page
+            // Send the customer to the chosen provider's checkout page
             window.location.href = result.authorizationUrl;
         } catch (err) {
             // Most likely case: someone else booked this exact seat
@@ -206,4 +206,11 @@ if (passengerForm) {
             if (submitBtn) submitBtn.disabled = false;
         }
     });
+}
+
+// Which payment provider the customer picked (Flutterwave by default).
+// Must match a backend route: /api/payments/flutterwave/... or /api/payments/credo/...
+function getPayMethod() {
+    const picked = document.querySelector('input[name="pay-method"]:checked');
+    return picked && picked.value === "credo" ? "credo" : "flutterwave";
 }

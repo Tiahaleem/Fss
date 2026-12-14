@@ -284,12 +284,24 @@
 
                 </div>
 
-                <!-- Payment provider: Flutterwave (see courier.js) -->
                 <div class="promo-code-row">
                     <input type="text" id="promo-code-input" placeholder="Promo code" style="text-transform:uppercase;">
                     <button type="button" id="promo-apply-btn">Apply</button>
                 </div>
                 <p id="promo-message"></p>
+
+                <!-- Payment provider choice: Flutterwave or Credo -->
+                <fieldset class="pay-method">
+                    <legend>Pay with</legend>
+                    <label class="pay-method-option">
+                        <input type="radio" name="pay-method" value="flutterwave" checked>
+                        <span>Flutterwave</span>
+                    </label>
+                    <label class="pay-method-option">
+                        <input type="radio" name="pay-method" value="credo">
+                        <span>Credo</span>
+                    </label>
+                </fieldset>
 
                 <button
                 type="submit"

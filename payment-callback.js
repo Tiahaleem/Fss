@@ -1,7 +1,7 @@
 // =========================
 // PAYMENT CALLBACK
 // =========================
-// Either Paystack or Flutterwave sends the customer here after
+// Paystack, Flutterwave or Credo sends the customer here after
 // checkout — each uses different URL parameter names, so this
 // figures out which one just happened. Either way, this page's whole
 // job is to ask OUR server "did this actually succeed?" — never
@@ -21,19 +21,25 @@ async function verifyPayment() {
     // Paystack sends ?reference= or ?trxref=. Flutterwave sends
     // ?tx_ref= (and ?transaction_id=, which we don't need since our
     // own tx_ref is what verify_by_reference looks up).
-    const paystackReference = params.get("reference") || params.get("trxref");
-    const flutterwaveRef = params.get("tx_ref");
+    // Credo: we put ?gateway=credo&ref=CRD-... in the return link
+    // ourselves, so it's checked first (Credo may also add its own
+    // ?reference=, which must not be mistaken for a Paystack one).
+    const credoRef = params.get("gateway") === "credo" ? params.get("ref") : null;
+    const paystackReference = credoRef ? null : (params.get("reference") || params.get("trxref"));
+    const flutterwaveRef = credoRef ? null : params.get("tx_ref");
 
-    if (!paystackReference && !flutterwaveRef) {
+    if (!credoRef && !paystackReference && !flutterwaveRef) {
         verifyingView.style.display = "none";
         failureMessage.textContent = "No payment reference was found in the link. If you completed a payment, contact support with your bank receipt.";
         failureView.style.display = "block";
         return;
     }
 
-    const verifyUrl = flutterwaveRef
-        ? `/api/payments/flutterwave/verify/${encodeURIComponent(flutterwaveRef)}`
-        : `/api/payments/verify/${encodeURIComponent(paystackReference)}`;
+    const verifyUrl = credoRef
+        ? `/api/payments/credo/verify/${encodeURIComponent(credoRef)}`
+        : flutterwaveRef
+            ? `/api/payments/flutterwave/verify/${encodeURIComponent(flutterwaveRef)}`
+            : `/api/payments/verify/${encodeURIComponent(paystackReference)}`;
 
     try {
         const result = await apiFetch(verifyUrl, { asCustomer: true });

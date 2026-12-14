@@ -299,7 +299,7 @@ form.addEventListener("submit", async function(e){
         // Starts a real Flutterwave transaction — no booking exists
         // yet. Details ride along as metadata, handed back once
         // payment is verified on payment-callback.html.
-        const result = await apiFetch("/api/payments/flutterwave/initialize-parcel", {
+        const result = await apiFetch(`/api/payments/${getPayMethod()}/initialize-parcel`, {
             method: "POST",
             asCustomer: true,
             body: JSON.stringify({
@@ -318,7 +318,7 @@ form.addEventListener("submit", async function(e){
             })
         });
 
-        // Send the customer to Flutterwave's real checkout page
+        // Send the customer to the chosen provider's checkout page
         window.location.href = result.authorizationUrl;
     } catch (err) {
         showToast(err.message);
@@ -342,3 +342,10 @@ if (bookAnotherBtn) {
 ===================================== */
 
 updateQuote();
+
+// Which payment provider the customer picked (Flutterwave by default).
+// Must match a backend route: /api/payments/flutterwave/... or /api/payments/credo/...
+function getPayMethod() {
+    const picked = document.querySelector('input[name="pay-method"]:checked');
+    return picked && picked.value === "credo" ? "credo" : "flutterwave";
+}

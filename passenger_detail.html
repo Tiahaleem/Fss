@@ -131,13 +131,25 @@
                     <h3>💳 Payment</h3>
 
                     <p>
-                        Proceed securely with Paystack or
-                        Flutterwave to complete your booking.
+                        Proceed securely with Flutterwave or
+                        Credo to complete your booking.
                     </p>
 
                 </div>
 
-                <!-- Payment provider: Flutterwave (see passenger_detail.js) -->
+                <!-- Payment provider choice: Flutterwave or Credo -->
+                <fieldset class="pay-method">
+                    <legend>Pay with</legend>
+                    <label class="pay-method-option">
+                        <input type="radio" name="pay-method" value="flutterwave" checked>
+                        <span>Flutterwave</span>
+                    </label>
+                    <label class="pay-method-option">
+                        <input type="radio" name="pay-method" value="credo">
+                        <span>Credo</span>
+                    </label>
+                </fieldset>
+
                 <div class="form-actions">
 
                     <a href="select_a_seat.html"

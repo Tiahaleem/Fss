@@ -2205,3 +2205,57 @@ input:focus-visible {
         margin-bottom: -14px;
     }
 }
+
+/* =========================
+   PAYMENT METHOD CHOICE (Flutterwave / Credo)
+========================= */
+.pay-method {
+    border: none;
+    padding: 0;
+    margin: 18px 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+
+.pay-method legend {
+    width: 100%;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.pay-method-option {
+    flex: 1 1 140px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-white);
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    transition: border-color .2s, background .2s;
+}
+
+.pay-method-option input {
+    accent-color: var(--color-cyan);
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.pay-method-option:has(input:checked) {
+    border-color: var(--color-cyan);
+    background: var(--color-cyan-light);
+}
+
+.pay-method-option:has(input:focus-visible) {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+}
