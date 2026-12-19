@@ -1,0 +1,183 @@
+/* =========================
+   ADMIN CHECK-IN (boarding scanner)
+========================= */
+
+.checkin-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    max-width: 980px;
+}
+
+.checkin-card {
+    padding: 24px;
+    min-width: 0;
+}
+
+.checkin-card h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin: 0 0 6px;
+}
+
+.checkin-hint {
+    font-size: .85rem;
+    color: var(--color-text-muted);
+    margin: 0 0 16px;
+}
+
+.checkin-reader {
+    width: 100%;
+    min-height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-field-bg);
+}
+
+.checkin-reader.on {
+    margin-bottom: 14px;
+    background: #000;
+}
+
+.checkin-reader video {
+    width: 100% !important;
+    display: block;
+}
+
+.checkin-btn {
+    display: block;
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 50px;
+    border: 1.5px solid var(--color-border);
+    background: #fff;
+    color: var(--color-text-dark);
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.checkin-btn-primary {
+    background: var(--color-navy-deep);
+    border-color: var(--color-navy-deep);
+    color: #fff;
+}
+
+.checkin-btn-board {
+    margin-bottom: 10px;
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #fff;
+    font-size: 1rem;
+    padding: 16px 18px;
+}
+
+.checkin-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.checkin-manual {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border-light);
+}
+
+.checkin-manual label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 8px;
+}
+
+.checkin-manual-row {
+    display: flex;
+    gap: 10px;
+}
+
+.checkin-manual-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: .95rem;
+}
+
+.checkin-manual-row .checkin-btn {
+    width: auto;
+    flex-shrink: 0;
+}
+
+/* Result: big, colour-coded verdict that reads at arm's length */
+.checkin-verdict {
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+}
+
+.checkin-verdict.good {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.checkin-verdict.bad {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.checkin-verdict-title {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.checkin-verdict-detail {
+    display: block;
+    margin-top: 4px;
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.checkin-details {
+    margin: 0 0 18px;
+}
+
+.checkin-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.checkin-details dt {
+    color: var(--color-text-muted);
+    font-size: .85rem;
+}
+
+.checkin-details dd {
+    margin: 0;
+    color: var(--color-text-dark);
+    font-size: .9rem;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+    .checkin-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* .checkin-btn sets display:block, which would otherwise beat the
+   browser's built-in [hidden] rule and keep hidden buttons visible */
+.checkin-layout [hidden] {
+    display: none !important;
+}

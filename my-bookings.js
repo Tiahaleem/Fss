@@ -96,6 +96,7 @@ async function loadMyBookings() {
 
                 <div class="booking-card-right">
                     <span class="booking-price">${price}</span>
+                    ${b.type === "passenger" && b.status === "confirmed" ? `<a href="ticket.html?ref=${encodeURIComponent(b.reference)}" class="booking-track-btn">Ticket &amp; QR →</a>` : ""}
                     <a href="track.html?ref=${encodeURIComponent(b.reference)}" class="booking-track-btn">
                         Track →
                     </a>

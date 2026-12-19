@@ -193,3 +193,43 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================
+   BOARDING QR CODE
+========================= */
+
+.ticket-qr {
+    padding: 24px 28px 4px;
+    text-align: center;
+}
+
+.ticket-qr-code {
+    width: 200px;
+    max-width: 70%;
+    margin: 0 auto;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+}
+
+.ticket-qr-code svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ticket-qr-note {
+    margin: 12px 0 0;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+.ticket-qr.used .ticket-qr-code {
+    opacity: .35;
+}
+
+.ticket-qr.used .ticket-qr-note {
+    color: #b45309;
+}

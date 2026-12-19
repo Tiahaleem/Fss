@@ -47,6 +47,17 @@ async function verifyPayment() {
         confirmedReference.textContent = result.reference;
         trackBtn.href = `track.html?ref=${encodeURIComponent(result.reference)}`;
 
+        // Passenger bookings get a boarding ticket with a QR code
+        // (parcel references start with PCL- and have no ticket).
+        if (!String(result.reference).startsWith("PCL-")) {
+            const ticketBtn = document.getElementById("ticket-btn");
+            ticketBtn.href = `ticket.html?ref=${encodeURIComponent(result.reference)}`;
+            ticketBtn.style.display = "block";
+            trackBtn.classList.remove("pay-btn");
+            trackBtn.classList.add("book-another-btn");
+            trackBtn.style.cssText = "display:block; text-decoration:none; text-align:center;";
+        }
+
         // Only passenger bookings have a route to reverse — a parcel
         // booking's result won't have these fields at all.
         if (result.fromCity && result.toCity) {

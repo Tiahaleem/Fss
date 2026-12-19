@@ -50,6 +50,8 @@ async function loadTicket() {
         statusBadge.textContent = ticket.status.charAt(0).toUpperCase() + ticket.status.slice(1);
         statusBadge.className = `ticket-status-badge ${ticket.status}`;
 
+        showBoardingQr(ticket);
+
         loadingEl.style.display = "none";
         ticketCard.style.display = "block";
         ticketActions.style.display = "block";
@@ -66,3 +68,39 @@ document.getElementById("print-ticket-btn").addEventListener("click", () => {
 });
 
 loadTicket();
+
+// =========================
+// BOARDING QR CODE
+// =========================
+// The code holds this ticket's own link, so staff can scan it on the
+// admin Check-in page (and any phone camera just opens the ticket).
+// The real checks — paid, for today, not already used — happen on
+// the server when staff scan it.
+function showBoardingQr(ticket) {
+    const qrBlock = document.getElementById("ticket-qr-block");
+    const qrBox = document.getElementById("ticket-qr");
+    const qrNote = document.getElementById("ticket-qr-note");
+
+    if (ticket.status !== "confirmed") {
+        qrBlock.style.display = "none";
+        return;
+    }
+
+    if (typeof qrcode === "function") {
+        const ticketLink = `https://fsstransport.com.ng/ticket.html?ref=${encodeURIComponent(ticket.reference)}`;
+        const qr = qrcode(0, "M");
+        qr.addData(ticketLink);
+        qr.make();
+        qrBox.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    } else {
+        qrBox.textContent = ticket.reference;
+    }
+
+    if (ticket.boardedAt) {
+        const boardedTime = new Date(ticket.boardedAt).toLocaleTimeString("en-GB", {
+            hour: "2-digit", minute: "2-digit", timeZone: "Africa/Lagos"
+        });
+        qrNote.textContent = `Boarded at ${boardedTime}. This ticket has been used.`;
+        qrBlock.classList.add("used");
+    }
+}
